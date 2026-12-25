@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision Assistant</title>
+<link rel="icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="manifest" href="/static/manifest.json">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<meta name="theme-color" content="#ffd21f">
+</head>
+<body>
+<main>
+<div id="stage" data-s="off">
+  <svg id="art" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="520" fill="#ffd21f"/>
+    <path d="M0 250H400V520H0Z" fill="#f2b90c"/>
+    <g stroke="#c98f00" stroke-width="3"><path d="M0 250H400M0 318H400M0 412H400M200 250V520M112 250L20 520M288 250L380 520M24 250L-160 520M376 250L560 520"/></g>
+    <g id="dots" fill="#fff0a3" stroke="#c98f00" stroke-width="1.5"></g>
+    <g fill="none" stroke="#0c0c0c" stroke-width="5" stroke-linecap="round"><path d="M88 372q72 46 152 8"/><path d="M58 392q98 66 212 10" opacity=".55"/><path d="M30 414q122 86 268 12" opacity=".25"/></g>
+    <path d="M176 366L330 372L344 366L196 354Z" fill="#c98f00" opacity=".6"/>
+    <g stroke-linecap="round"><path d="M172 356L318 40" stroke="#0c0c0c" stroke-width="21"/><path d="M172 356L300 79" stroke="#fff" stroke-width="13"/><path d="M178 343L203 289" stroke="#c4121f" stroke-width="13" stroke-linecap="butt"/><path d="M296 88L318 40" stroke="#0c0c0c" stroke-width="25"/><circle cx="170" cy="360" r="13" fill="#fff" stroke="#0c0c0c" stroke-width="5"/></g>
+    <path d="M318 40q34-6 26 34q-7 24-30 14" fill="none" stroke="#0c0c0c" stroke-width="5"/>
+  </svg>
+  <video id="cam" playsinline muted autoplay hidden aria-hidden="true"></video>
+  <img id="shot" alt="" hidden>
+  <button id="big" type="button" autofocus aria-labelledby="state">
+    <span id="panel"><span id="state">Tap to start</span><span id="said">I will greet you, open the camera, and tell you what is around you.</span></span>
+  </button>
+</div>
+<section id="tools" aria-label="Quick questions">
+  <div id="quick">
+    <button type="button" data-q="What is around me right now?">What is around me?</button>
+    <button type="button" data-q="Is the way ahead of me clear? What is in my path?">Is my path clear?</button>
+    <button type="button" data-q="Read all the text you can see.">Read the text</button>
+  </div>
+  <label class="pick" id="pick" hidden><span>Take a photo to describe</span><input class="sr" id="photo" type="file" accept="image/*" capture="environment"></label>
+  <form id="form"><label class="sr" for="q">Type a question</label><input id="q" placeholder="Or type a question" autocomplete="off" enterkeyhint="send"><button>Ask</button></form>
+</section>
+</main>
+<section id="more">
+  <button id="install" type="button" hidden>Install on this phone</button>
+  <h2>Settings</h2>
+  <div id="set">
+    <label for="name">Name <input id="name" autocomplete="off" placeholder="Used in the greeting"></label>
+    <label for="rate">Voice speed <select id="rate"><option value="0.8">Slow</option><option value="1">Normal</option><option value="1.3">Fast</option><option value="1.7">Very fast</option></select></label>
+    <label for="auto"><input id="auto" type="checkbox" checked>Listen again after each answer</label>
+    <label for="reader"><input id="reader" type="checkbox">I use TalkBack or VoiceOver, so let it read the answers</label>
+  </div>
+  <h2>What you can say</h2>
+  <ul>
+    <li>Any question about what the camera sees: “Where is the door?”, “How many people are here?”, “What colour is this shirt?”</li>
+    <li>“Repeat”, “Stop”, “Faster”, “Slower”, “What time is it?”, “Help”</li>
+    <li>“My name is …” and it will greet you by name</li>
+  </ul>
+  <h2>Before relying on it</h2>
+  <p>Descriptions can be wrong or a few seconds late. Keep using a cane, guide dog or sighted guide, and never use this to decide when to cross a road.</p>
+  <p>A picture is sent to Claude only when a question is asked. Vision Assistant does not save pictures. Your browser may send your voice to its own maker to turn speech into text. On first use, a sighted person may need to help accept the camera and microphone permissions.</p>
+</section>
+<div id="live" class="sr" aria-live="assertive"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

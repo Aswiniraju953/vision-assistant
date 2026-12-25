@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: vision-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # One worker, so the question limits are counted in one place.
+    startCommand: gunicorn server:app --workers 1 --threads 16 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: QUESTIONS_PER_DAY
+        value: "200"
+      - key: QUESTIONS_PER_PERSON_PER_HOUR
+        value: "30"
